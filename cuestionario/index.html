@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuestionario de tu página · Tagado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFF8EE; --paper-raised:#F3E6D2; --line:#E6D2B8; --ink:#2A1712; --muted:#6E4A3E;
+    --surface:#3E140E; --on-surface:#F7DCB0; --accent:#F45A23; --accent-pressed:#E5501C; --on-accent:#2A1209;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif}
+  header{background:var(--surface);color:var(--on-surface);padding:28px 20px 34px}
+  .wrap{max-width:680px;margin:0 auto}
+  .marca{font:700 22px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+  .marca span{color:var(--accent)}
+  h1{font:700 clamp(34px,8vw,52px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin:26px 0 12px}
+  header p{margin:0;color:#D9B994;max-width:34em}
+  .ficha{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .ficha b{font-weight:600;background:#2A0E0A;border:1px solid #7A3424;border-radius:999px;padding:4px 12px;font-size:14px;color:var(--on-surface)}
+  main{padding:8px 20px 60px}
+  fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:28px 0 6px}
+  legend{font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 0 4px}
+  .p{margin:0 0 26px}
+  .q{display:block;font-weight:600;margin-bottom:8px}
+  .op>span{flex:1;display:block}
+  .op input[type=text]{width:100%;height:auto;margin-top:8px;display:block}
+  .ayuda{display:block;color:var(--muted);font-size:15px;margin:-2px 0 8px}
+  input[type=text],input[type=url],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+  textarea{min-height:104px;resize:vertical}
+  input:focus,textarea:focus,.op input:focus-visible+span,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .ops{display:grid;gap:8px}
+  .op{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+  .op input{margin-top:4px;accent-color:var(--surface);width:18px;height:18px;flex:none}
+  .op:has(input:checked){border-color:var(--ink);background:var(--paper-raised)}
+  .subir{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px 16px;text-align:center;background:#fff;cursor:pointer}
+  .subir input{display:block;margin:10px auto 0;font-size:15px;max-width:100%}
+  #lista{list-style:none;padding:0;margin:10px 0 0;font-size:15px;color:var(--muted)}
+  .opcional{font-weight:500;color:var(--muted);font-size:14px}
+  .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  button{appearance:none;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:700 18px/1 Inter,sans-serif;padding:18px 28px;width:100%;cursor:pointer;margin-top:10px}
+  button:active{background:var(--accent-pressed)}
+  button[disabled]{opacity:.6;cursor:wait}
+  #estado{margin:14px 0 0;font-weight:500;min-height:1.5em}
+  .error{color:#A3261B}
+  .gracias{display:none;padding:48px 0}
+  .gracias h2{font:700 40px/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin:0 0 12px}
+  .letra{color:var(--muted);font-size:14px;margin-top:22px}
+  @media (min-width:760px){header{padding:40px 20px 48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="marca">Tagado<span>.</span></div>
+    <h1>Cuéntanos de tu negocio</h1>
+    <p>Con esto armamos tu página. Toma unos 10 minutos. Si algo no lo sabes, déjalo en blanco y lo vemos por WhatsApp.</p>
+    <div class="ficha" id="ficha"></div>
+  </div>
+</header>
+<main class="wrap">
+<form id="f" novalidate>
+  <input type="hidden" name="codigo" id="codigo">
+  <input type="hidden" name="paquete" id="paquete">
+  <input type="hidden" name="idioma" value="es">
+  <div class="trampa" aria-hidden="true"><label>No llenar <input type="text" name="trampa" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset>
+    <legend>Tu negocio</legend>
+    <div class="p">
+      <label class="q" for="negocio">1. ¿Cómo se llama tu negocio, tal como quieres que aparezca en la página?</label>
+      <input type="text" id="negocio" name="negocio" required maxlength="200" autocomplete="organization">
+    </div>
+    <div class="p">
+      <label class="q" for="contacto">2. Confirma tu horario, teléfono y WhatsApp</label>
+      <span class="ayuda" id="ayuda-contacto">En tu página de prueba pusimos lo que dice Google. Si algo cambió, escríbelo bien aquí.</span>
+      <textarea id="contacto" name="contacto" required></textarea>
+    </div>
+    <div class="p">
+      <span class="q" id="q3">3. ¿Tienes dominio (por ejemplo, tunegocio.com)?</span>
+      <div class="ops" role="radiogroup" aria-labelledby="q3">
+        <label class="op"><input type="radio" name="dominio_op" value="si"><span>Sí, es este: <input type="text" id="dominio_cual" aria-label="Tu dominio"></span></label>
+        <label class="op"><input type="radio" name="dominio_op" value="No"><span>No</span></label>
+        <label class="op"><input type="radio" name="dominio_op" value="No sé"><span>No sé</span></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Tus clientes</legend>
+    <div class="p">
+      <label class="q" for="lo_mas_pedido">4. ¿Qué fue lo que más te pidieron tus clientes este año?</label>
+      <span class="ayuda">Lo que de verdad te piden, no lo que te gustaría vender.</span>
+      <textarea id="lo_mas_pedido" name="lo_mas_pedido" required></textarea>
+    </div>
+    <div class="p">
+      <span class="q" id="q5">5. Cuando alguien vea tu página, ¿qué quieres que haga primero?</span>
+      <div class="ops" role="radiogroup" aria-labelledby="q5">
+        <label class="op"><input type="radio" name="accion_principal" value="Escribir por WhatsApp" required><span>Escribirte por WhatsApp</span></label>
+        <label class="op"><input type="radio" name="accion_principal" value="Llamar"><span>Llamarte</span></label>
+        <label class="op"><input type="radio" name="accion_principal" value="Reservar"><span>Reservar una cita o mesa</span></label>
+        <label class="op"><input type="radio" name="accion_principal" value="Pedir cotización"><span>Pedir una cotización</span></label>
+        <label class="op"><input type="radio" name="accion_principal" value="Ir al local"><span>Ir a tu local</span></label>
+      </div>
+    </div>
+    <div class="p">
+      <span class="q" id="q6">6. ¿Quiénes son tus clientes? <span class="opcional">Marca los que apliquen</span></span>
+      <div class="ops" aria-labelledby="q6">
+        <label class="op"><input type="checkbox" name="clientes" value="Gente de aquí"><span>Gente de aquí</span></label>
+        <label class="op"><input type="checkbox" name="clientes" value="Turistas"><span>Turistas</span></label>
+        <label class="op"><input type="checkbox" name="clientes" value="Extranjeros que viven aquí"><span>Extranjeros que viven aquí</span></label>
+        <label class="op"><input type="checkbox" name="clientes" value="Empresas"><span>Empresas</span></label>
+        <label class="op"><input type="checkbox" name="clientes" value="Otro" id="clientes_otro_ck"><span>Otro: <input type="text" id="clientes_otro" aria-label="Otro tipo de cliente"></span></label>
+      </div>
+    </div>
+    <div class="p">
+      <label class="q" for="por_que_te_eligen">7. Piensa en tu último cliente que regresó. ¿Por qué crees que te eligió a ti y no al de enfrente?</label>
+      <span class="ayuda">Dilo como se lo dirías a un amigo.</span>
+      <textarea id="por_que_te_eligen" name="por_que_te_eligen" required></textarea>
+    </div>
+    <div class="p">
+      <label class="q" for="servicios_precios">8. Tus servicios o productos principales y, si quieres, sus precios</label>
+      <span class="ayuda">Si no quieres precios en la página, dinos aquí.</span>
+      <textarea id="servicios_precios" name="servicios_precios" required></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Tu página de prueba</legend>
+    <div class="p">
+      <label class="q" for="opinion_demo">9. De la página que te mandamos: ¿qué te gustó, qué cambiarías y qué le falta? <span class="opcional">Opcional</span></label>
+      <textarea id="opinion_demo" name="opinion_demo"></textarea>
+    </div>
+    <div class="p">
+      <label class="q" for="no_mostrar">10. ¿Hay algo que NO quieres que diga o muestre tu página? <span class="opcional">Opcional</span></label>
+      <span class="ayuda">Por ejemplo: precios, un servicio que ya no das, fotos de personas.</span>
+      <textarea id="no_mostrar" name="no_mostrar"></textarea>
+    </div>
+    <div class="p">
+      <span class="q" id="q11">11. ¿Tienes logo y fotos propias?</span>
+      <div class="ops" role="radiogroup" aria-labelledby="q11">
+        <label class="op"><input type="radio" name="logo_fotos" value="Sí" required><span>Sí, las subo aquí abajo</span></label>
+        <label class="op"><input type="radio" name="logo_fotos" value="Algunas"><span>Tengo algunas, subo lo que tenga</span></label>
+        <label class="op"><input type="radio" name="logo_fotos" value="No"><span>No tengo</span></label>
+      </div>
+    </div>
+    <div class="p">
+      <label class="subir" for="archivos">
+        <strong>Sube tu logo, fotos de tu trabajo o cualquier documento útil</strong><br>
+        <span class="ayuda" style="margin:4px 0 0">Fotos, PDF o logo. Hasta 20 archivos. Las fotos grandes se achican solas para que suban rápido.</span>
+        <input type="file" id="archivos" multiple accept="image/*,application/pdf,.svg,.ai,.eps,.psd,.zip">
+      </label>
+      <ul id="lista"></ul>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Páginas que te gustan <span class="opcional" style="text-transform:none;letter-spacing:0">(opcional)</span></legend>
+    <div class="p">
+      <label class="q" for="referencias">12. Pega hasta 3 páginas o Instagram que te gusten, y qué te gusta de cada una</label>
+      <span class="ayuda">De cualquier giro. Por ejemplo: "instagram.com/... me gustan los colores y las fotos".</span>
+      <textarea id="referencias" name="referencias"></textarea>
+    </div>
+    <div class="p">
+      <label class="q" for="no_me_gusta">13. ¿Alguna página que NO te guste? ¿Qué no te gusta?</label>
+      <textarea id="no_me_gusta" name="no_me_gusta"></textarea>
+    </div>
+  </fieldset>
+
+  <button type="submit" id="enviar">Enviar mis respuestas</button>
+  <p id="estado" role="status" aria-live="polite"></p>
+  <p class="letra">Tus respuestas y archivos solo los usa Tagado para hacer tu página.</p>
+</form>
+
+<section class="gracias" id="gracias" tabindex="-1">
+  <h2>Listo, gracias.</h2>
+  <p>Ya nos llegó todo. Empezamos tu página y te escribimos por WhatsApp en cuanto esté lista para que la veas.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  var URL_ENVIO = 'https://n8n.srv2012194.hstgr.cloud/webhook/tagado-cuestionario-k7p2w';
+  var MAX_TOTAL = 14 * 1024 * 1024;
+  var q = new URLSearchParams(location.search);
+  var codigo = (q.get('c') || '').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
+  var negocio = (q.get('n') || '').slice(0,200);
+  var paquete = (q.get('p') || '').slice(0,40);
+  document.getElementById('codigo').value = codigo;
+  document.getElementById('paquete').value = paquete;
+  if (negocio) document.getElementById('negocio').value = negocio;
+  var tel = (q.get('t') || '').slice(0,60);
+  if (tel) document.getElementById('ayuda-contacto').textContent = 'En tu página de prueba pusimos ' + tel + ', que es lo que dice Google. Si algo cambió, escríbelo bien aquí.';
+  var ficha = document.getElementById('ficha');
+  function chip(txt){ var b=document.createElement('b'); b.textContent=txt; ficha.appendChild(b); }
+  if (negocio) chip(negocio);
+  if (paquete) chip('Paquete ' + paquete);
+
+  var archivos = [];
+  var input = document.getElementById('archivos');
+  var lista = document.getElementById('lista');
+  input.addEventListener('change', function(){
+    archivos = Array.prototype.slice.call(input.files, 0, 20);
+    lista.textContent = '';
+    archivos.forEach(function(f){ var li=document.createElement('li'); li.textContent='• '+f.name+' ('+Math.round(f.size/1024)+' KB)'; lista.appendChild(li); });
+  });
+
+  function achicar(f){
+    return new Promise(function(res){
+      if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(f.type) || f.size < 1.5*1024*1024) return res(f);
+      var img = new Image(); var u = URL.createObjectURL(f);
+      img.onload = function(){
+        var lado = 2400, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, lado/Math.max(w,h));
+        var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        c.toBlob(function(b){ URL.revokeObjectURL(u); if(!b) return res(f); res(new File([b], f.name.replace(/\.[^.]+$/,'')+'.jpg', {type:'image/jpeg'})); }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(u); res(f); };
+      img.src = u;
+    });
+  }
+
+  var form = document.getElementById('f'), estado = document.getElementById('estado'), boton = document.getElementById('enviar');
+  function falta(msg, el){ estado.className='error'; estado.textContent=msg; if(el && el.focus) el.focus(); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    estado.className=''; estado.textContent='';
+    var req = ['negocio','contacto','lo_mas_pedido','por_que_te_eligen','servicios_precios'];
+    for (var i=0;i<req.length;i++){ var el=document.getElementById(req[i]); if(!el.value.trim()) return falta('Falta contestar una pregunta. Te llevo a ella.', el); }
+    if (!form.querySelector('input[name=accion_principal]:checked')) return falta('Falta la pregunta 5: qué quieres que haga primero quien vea tu página.', form.querySelector('input[name=accion_principal]'));
+    if (!form.querySelector('input[name=logo_fotos]:checked')) return falta('Falta la pregunta 11: si tienes logo y fotos.', form.querySelector('input[name=logo_fotos]'));
+
+    var fd = new FormData(form);
+    fd.delete('dominio_op'); fd.delete('clientes');
+    var dom = form.querySelector('input[name=dominio_op]:checked');
+    fd.append('dominio', dom ? (dom.value === 'si' ? ('Sí: ' + document.getElementById('dominio_cual').value.trim()) : dom.value) : '');
+    var cl = Array.prototype.map.call(form.querySelectorAll('input[name=clientes]:checked'), function(x){ return x.value === 'Otro' ? ('Otro: ' + document.getElementById('clientes_otro').value.trim()) : x.value; });
+    fd.append('clientes', cl.join(', '));
+
+    boton.disabled = true; boton.textContent = 'Enviando…';
+    estado.textContent = archivos.length ? 'Preparando tus archivos…' : '';
+    Promise.all(archivos.map(achicar)).then(function(listos){
+      var total = 0;
+      listos.forEach(function(f){ total += f.size; });
+      if (total > MAX_TOTAL) throw new Error('grande');
+      listos.forEach(function(f, i){ fd.append('archivo' + i, f, f.name); });
+      estado.textContent = 'Enviando tus respuestas…';
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 120000);
+      return fetch(URL_ENVIO, { method:'POST', body: fd, signal: ctl ? ctl.signal : undefined }).then(function(r){ clearTimeout(timer); if(!r.ok) throw new Error('http'); return r.json(); });
+    }).then(function(){
+      form.style.display = 'none';
+      var g = document.getElementById('gracias'); g.style.display = 'block'; g.focus();
+      window.scrollTo(0,0);
+    }).catch(function(err){
+      boton.disabled = false; boton.textContent = 'Enviar mis respuestas';
+      falta(err && err.message === 'grande'
+        ? 'Los archivos pesan demasiado juntos. Quita algunos y mándalos por WhatsApp.'
+        : 'No se pudo enviar. Revisa tu internet e inténtalo otra vez; si sigue fallando, escríbenos por WhatsApp.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
