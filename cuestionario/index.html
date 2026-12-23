@@ -173,6 +173,40 @@
     </div>
   </fieldset>
 
+  <fieldset id="sec-mediodia" hidden>
+    <legend>Tus páginas</legend>
+    <div class="p">
+      <span class="q" id="q14">14. ¿Qué páginas quieres? <span class="opcional">Hasta 5</span></span>
+      <div class="ops" aria-labelledby="q14">
+        <label class="op"><input type="checkbox" name="paginas" value="Inicio" checked><span>Inicio</span></label>
+        <label class="op"><input type="checkbox" name="paginas" value="Servicios"><span>Servicios</span></label>
+        <label class="op"><input type="checkbox" name="paginas" value="Nosotros"><span>Nosotros</span></label>
+        <label class="op"><input type="checkbox" name="paginas" value="Galería"><span>Galería</span></label>
+        <label class="op"><input type="checkbox" name="paginas" value="Precios"><span>Precios</span></label>
+        <label class="op"><input type="checkbox" name="paginas" value="Preguntas frecuentes"><span>Preguntas frecuentes</span></label>
+        <label class="op"><input type="checkbox" name="paginas" value="Contacto"><span>Contacto</span></label>
+        <label class="op"><input type="checkbox" name="paginas" value="Reservas"><span>Reservas</span></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset id="sec-atardecer" hidden>
+    <legend>Tu historia</legend>
+    <div class="p">
+      <label class="q" for="llamada">14. ¿Qué días y horas te acomodan para una llamada de 30 minutos?</label>
+      <span class="ayuda">En esa llamada nos cuentas la historia de tu negocio. Puede ser por WhatsApp o videollamada.</span>
+      <textarea id="llamada" style="min-height:80px"></textarea>
+    </div>
+    <div class="p">
+      <span class="q" id="q15">15. ¿Nos autorizas a grabar la llamada para pasarla a texto?</span>
+      <span class="ayuda">Solo para no perder detalle. No se publica.</span>
+      <div class="ops" role="radiogroup" aria-labelledby="q15">
+        <label class="op"><input type="radio" name="grabar" value="Sí"><span>Sí</span></label>
+        <label class="op"><input type="radio" name="grabar" value="No, prefiero que tomen notas"><span>No, prefiero que tomen notas</span></label>
+      </div>
+    </div>
+  </fieldset>
+
   <button type="submit" id="enviar">Enviar mis respuestas</button>
   <p id="estado" role="status" aria-live="polite"></p>
   <p class="letra">Tus respuestas y archivos solo los usa Tagado para hacer tu página.</p>
@@ -201,6 +235,11 @@
   function chip(txt){ var b=document.createElement('b'); b.textContent=txt; ficha.appendChild(b); }
   if (negocio) chip(negocio);
   if (paquete) chip('Paquete ' + paquete);
+
+  var pq = paquete.toLowerCase();
+  var esMediodia = /medio|esencial/.test(pq), esAtardecer = /atardecer|story|inmersivo/.test(pq);
+  if (esMediodia) document.getElementById('sec-mediodia').hidden = false;
+  if (esAtardecer) document.getElementById('sec-atardecer').hidden = false;
 
   var archivos = [];
   var input = document.getElementById('archivos');
@@ -237,8 +276,15 @@
     if (!form.querySelector('input[name=accion_principal]:checked')) return falta('Falta la pregunta 5: qué quieres que haga primero quien vea tu página.', form.querySelector('input[name=accion_principal]'));
     if (!form.querySelector('input[name=logo_fotos]:checked')) return falta('Falta la pregunta 11: si tienes logo y fotos.', form.querySelector('input[name=logo_fotos]'));
 
+    if (esMediodia) { var pg = form.querySelectorAll('input[name=paginas]:checked'); if (!pg.length || pg.length > 5) return falta('En la pregunta 14 elige de 1 a 5 páginas.', form.querySelector('input[name=paginas]')); }
+    if (esAtardecer) { if (!document.getElementById('llamada').value.trim()) return falta('Falta la pregunta 14: cuándo te acomoda la llamada.', document.getElementById('llamada')); if (!form.querySelector('input[name=grabar]:checked')) return falta('Falta la pregunta 15: si podemos grabar la llamada.', form.querySelector('input[name=grabar]')); }
+
     var fd = new FormData(form);
-    fd.delete('dominio_op'); fd.delete('clientes');
+    fd.delete('dominio_op'); fd.delete('clientes'); fd.delete('paginas'); fd.delete('grabar');
+    var extras = [];
+    if (esMediodia) extras.push('Páginas: ' + Array.prototype.map.call(form.querySelectorAll('input[name=paginas]:checked'), function(x){return x.value;}).join(', '));
+    if (esAtardecer) { extras.push('Llamada: ' + document.getElementById('llamada').value.trim()); extras.push('Grabar: ' + form.querySelector('input[name=grabar]:checked').value); }
+    fd.append('extras', extras.join(' | '));
     var dom = form.querySelector('input[name=dominio_op]:checked');
     fd.append('dominio', dom ? (dom.value === 'si' ? ('Sí: ' + document.getElementById('dominio_cual').value.trim()) : dom.value) : '');
     var cl = Array.prototype.map.call(form.querySelectorAll('input[name=clientes]:checked'), function(x){ return x.value === 'Otro' ? ('Otro: ' + document.getElementById('clientes_otro').value.trim()) : x.value; });
