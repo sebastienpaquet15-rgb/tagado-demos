@@ -1,0 +1,1 @@
+import{a as e,r as t}from"./memoria.nDJ95ryC.js";e(),t();var n=document.querySelector(`[data-flotante]`);if(n){let e=()=>n.toggleAttribute(`data-oculto`,!n.classList.contains(`ver`));new MutationObserver(e).observe(n,{attributeFilter:[`class`]}),e()}
